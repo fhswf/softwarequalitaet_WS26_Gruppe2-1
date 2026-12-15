@@ -1,3 +1,5 @@
+# Implementiert von: CSKK, VRGA
+
 """
 TDD Kata: FizzBuzz
 Implementieren Sie die FizzBuzz-Funktion mit Test-Driven Development
@@ -10,20 +12,25 @@ Regeln:
 
 FizzBuzz Regeln:
 - Zahl durch 3 teilbar -> "Fizz"
-- Zahl durch 5 teilbar -> "Buzz"  
+- Zahl durch 5 teilbar -> "Buzz"
 - Zahl durch 3 UND 5 teilbar -> "FizzBuzz"
 - Sonst -> Zahl als String
 """
 
+
 def fizzbuzz(n: int) -> str:
     """
-    TODO: Implementieren Sie diese Funktion mit TDD
-    
+    Gibt das FizzBuzz-Ergebnis für eine Zahl zurück.
+
     Args:
         n: Eine positive Ganzzahl
-        
+
     Returns:
         "Fizz", "Buzz", "FizzBuzz" oder die Zahl als String
     """
-    # TODO: Implementierung mit TDD
-    pass
+    result = ""
+    if n % 3 == 0:
+        result += "Fizz"
+    if n % 5 == 0:
+        result += "Buzz"
+    return result or str(n)

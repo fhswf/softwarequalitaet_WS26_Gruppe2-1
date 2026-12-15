@@ -1,31 +1,31 @@
+# Implementiert von: CSKK, VRGA
+
 """
 Implementierung: Weather-API Service
 ====================================
 
-TODO: Team A - Implementiert get_weather_category() hier!
+Die Funktion get_weather_category():
+1. ruft die Weather-API auf (in den Tests gemockt),
+2. extrahiert die Temperatur,
+3. gibt die passende Kategorie zurück.
 
-Die Funktion soll:
-1. Weather-API aufrufen (in Tests gemockt)
-2. Temperatur extrahieren
-3. Kategorie zurückgeben
-
-Hinweise:
-- Nutzt requests.get() für API-Aufrufe
-- API-URL: https://api.weather.com/current?city={city}
-- Response-Format: {"temperature": 20}
-- Startet mit minimalster Implementierung!
+API-URL: https://api.weather.com/current?city={city}
+Response-Format: {"temperature": 20}
 """
 
 import requests
+
+WEATHER_API_URL = "https://api.weather.com/current?city={city}"
+REQUEST_TIMEOUT_SECONDS = 5
 
 
 def get_weather_category(city: str) -> str:
     """
     Ruft Weather-API auf und gibt Temperatur-Kategorie zurück
-    
+
     Args:
         city: Stadt, für die das Wetter abgefragt wird
-        
+
     Returns:
         Temperatur-Kategorie als String:
         - "frostgefahr" (< 0°C)
@@ -35,14 +35,35 @@ def get_weather_category(city: str) -> str:
         - "warm" (25-30°C)
         - "heiß" (> 30°C)
     """
-    # TODO: Team A - Implementierung hier!
-    # Tipp: Startet mit einfachstem Fall (z.B. nur "angenehm" zurückgeben)
-    # Erweitert schrittweise basierend auf Tests!
-    # 
-    # API-Call-Code:
-    # url = f"https://api.weather.com/current?city={city}"
-    # response = requests.get(url, timeout=5)
-    # response.raise_for_status()
-    # data = response.json()
-    # temperature = data.get("temperature")
-    pass
+    temperature = _fetch_temperature(city)
+    return categorize_temperature(temperature)
+
+
+def _fetch_temperature(city: str) -> float:
+    """Fragt die aktuelle Temperatur einer Stadt bei der Weather-API ab."""
+    response = requests.get(
+        WEATHER_API_URL.format(city=city), timeout=REQUEST_TIMEOUT_SECONDS
+    )
+    response.raise_for_status()
+    return response.json()["temperature"]
+
+
+def categorize_temperature(temperature: float) -> str:
+    """
+    Ordnet eine Temperatur in °C einer Kategorie zu.
+
+    Die Bereiche der Aufgabe sind ganzzahlig angegeben. Werte zwischen zwei
+    Bereichen (z. B. 10.5) zählen zum höheren Bereich, passend zu
+    "> 30°C → heiß".
+    """
+    if temperature < 0:
+        return "frostgefahr"
+    if temperature <= 10:
+        return "kalt"
+    if temperature <= 15:
+        return "kühl"
+    if temperature <= 24:
+        return "angenehm"
+    if temperature <= 30:
+        return "warm"
+    return "heiß"

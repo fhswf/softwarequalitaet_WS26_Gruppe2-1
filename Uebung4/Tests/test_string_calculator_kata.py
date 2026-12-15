@@ -1,8 +1,8 @@
-"""
-TDD-Template für String Calculator Kata
-=======================================
+# Implementiert von: BNWK, NSBG
 
-TODO: Team B - Entwickelt String Calculator mit TDD!
+"""
+Tests für die String-Calculator-Kata (Team B)
+=============================================
 
 String Calculator-Regeln:
 - Leerer String → 0
@@ -10,81 +10,108 @@ String Calculator-Regeln:
 - Zwei Zahlen mit Komma getrennt → Summe
 - Beliebig viele Zahlen → Summe aller
 - Neue Zeilen als Trenner erlaubt: "1\n2,3" → 6
-- Optional: Custom Delimiter: "//;\n1;2" → 3
+- Erweiterung: Negative Zahlen werfen ValueError mit Liste der negativen Werte
+- Erweiterung: Zahlen > 1000 werden ignoriert
 
 TDD-Prozess: RED → GREEN → REFACTOR → wiederholen!
-
-Autorschaft dokumentieren: Wer hat welchen TDD-Schritt gemacht?
 """
 
 import pytest
 
-# TODO: Team B - Import nach erster Implementierung:
-# from ..Code.string_calculator_kata import add
+from ..Code.string_calculator_kata import add
 
 
 class TestStringCalculatorTDD:
-    """
-    TODO: Team B - Entwickelt String Calculator mit TDD!
+    """Basis-Tests, in der Reihenfolge der TDD-Zyklen entstanden."""
 
-    Tipps:
-    - Startet mit dem einfachsten Test
-    - Schreibt minimalen Code zum Bestehen
-    - Refaktoriert wenn nötig
-    - Ein Test nach dem anderen!
-    """
+    # TDD-Zyklus 1: RED von BNWK
+    # TDD-Zyklus 1: GREEN von NSBG
+    def test_leerer_string_ergibt_null(self):
+        assert add("") == 0
 
-    def test_placeholder_start_here(self):
-        """
-        TODO: Team B - Ersetzt diesen Placeholder durch euren ersten TDD-Test!
+    # TDD-Zyklus 2: RED von NSBG
+    # TDD-Zyklus 2: GREEN von BNWK
+    def test_eine_zahl_ergibt_diese_zahl(self):
+        assert add("1") == 1
 
-        Ideen für den ersten Test:
-        - Was ist das einfachste Verhalten?
-        - add("") sollte was zurückgeben?
+    # TDD-Zyklus 3: RED von BNWK
+    # TDD-Zyklus 3: GREEN von NSBG
+    def test_zwei_zahlen_mit_komma_ergeben_summe(self):
+        assert add("1,2") == 3
 
-        TDD-Autor: [Name und Zeit]
-        """
-        # TODO: Euer erster TDD-Test hier
-        assert True, "Placeholder - startet hier mit TDD!"
+    # TDD-Zyklus 4: Absicherungstest von NSBG (sofort GREEN, kein neuer Code nötig)
+    def test_beliebig_viele_zahlen_ergeben_summe(self):
+        assert add("1,2,3,4,5") == 15
 
-        # Beispiel-Idee (entfernt nach eigenem Test):
-        # assert add("") == 0
+    # TDD-Zyklus 5: RED von BNWK
+    # TDD-Zyklus 5: GREEN von NSBG
+    # TDD-Zyklus 5: REFACTOR von BNWK & NSBG
+    def test_zeilenumbruch_als_trennzeichen(self):
+        assert add("1\n2,3") == 6
 
 
 class TestStringCalculatorErweitert:
-    """
-    TODO: Team B - Erweiterte Tests, wenn Basis funktioniert
-    """
+    """Tests für die optionalen Erweiterungen aus dem README."""
 
-    def test_placeholder_extended_tests(self):
-        """
-        TODO: Team B - Entwickelt weitere Tests für String Calculator
+    # TDD-Zyklus 6: RED von NSBG
+    # TDD-Zyklus 6: GREEN von BNWK
+    def test_negative_zahlen_werfen_value_error_mit_liste(self):
+        with pytest.raises(ValueError, match=r"\[-1, -3\]"):
+            add("-1,2,-3")
 
-        Ideen:
-        - Custom Delimiters testen
-        - Edge Cases (negative Zahlen, große Zahlen)
-        - Parametrisierte Tests (@pytest.mark.parametrize)
-        - Fehlerbehandlung (ungültige Eingaben)
-        """
-        # TODO: Erweiterte Tests hier
-        assert True, "TODO: Erweiterte String Calculator-Tests implementieren"
+    # TDD-Zyklus 7: RED von BNWK
+    # TDD-Zyklus 7: GREEN von NSBG
+    # TDD-Zyklus 7: REFACTOR von BNWK & NSBG
+    def test_zahlen_groesser_1000_werden_ignoriert(self):
+        assert add("2,1001") == 2
+
+    # TDD-Zyklus 8: Absicherungstest von NSBG (sofort GREEN, kein neuer Code nötig)
+    @pytest.mark.parametrize(
+        "eingabe, erwartet",
+        [
+            ("1000,2", 1002),
+            ("1001", 0),
+            ("2,1001\n3", 5),
+        ],
+    )
+    def test_grenzwert_1000(self, eingabe, erwartet):
+        assert add(eingabe) == erwartet
 
 
-# TODO: Team B - Optional: TDD-Protokoll
 """
-TDD-Fortschritt dokumentieren:
+TDD-Protokoll Team B (BNWK, NSBG)
+=================================
 
-Test 1: [Was getestet] - Autor: [Name] - Zeit: [Zeit]
-Implementation 1: [Minimale Lösung] - Zeit: [Zeit]
-
-Test 2: [Was getestet] - Autor: [Name] - Zeit: [Zeit]  
-Refactoring: [Was geändert] - Zeit: [Zeit]
-
-[Weiter dokumentieren...]
+Zyklus 1: add("") == 0             – RED: BNWK, GREEN: NSBG
+          Minimal: return 0
+Zyklus 2: add("1") == 1            – RED: NSBG, GREEN: BNWK
+          Leerer String → 0, sonst int(numbers)
+Zyklus 3: add("1,2") == 3          – RED: BNWK, GREEN: NSBG
+          split(",") und sum()
+Zyklus 4: add("1,2,3,4,5") == 15   – Absicherung NSBG, sofort grün
+Zyklus 5: add("1\n2,3") == 6       – RED: BNWK, GREEN: NSBG
+          "\n" vor dem Split durch "," ersetzt
+Refactoring (BNWK & NSBG): Parsing in _parse_numbers() ausgelagert,
+          Trennzeichen als Konstanten.
+Zyklus 6: Negative Zahlen → ValueError mit Liste – RED: NSBG, GREEN: BNWK
+Zyklus 7: Zahlen > 1000 werden ignoriert         – RED: BNWK, GREEN: NSBG
+Refactoring (BNWK & NSBG): Negativ-Prüfung in _reject_negatives()
+          ausgelagert, Grenze als Konstante MAX_VALUE.
+Zyklus 8: Grenzwert 1000 (1000 zählt, 1001 nicht) – Absicherung NSBG,
+          sofort grün.
 
 Erkenntnisse:
-- Was war überraschend?
-- Wo musstet ihr refaktorieren?
-- Welche Tests brachten neue Herausforderungen?
-- Unterschiede zu FizzBuzz?
+- Zyklus 4 (beliebig viele Zahlen) war sofort grün, weil split() in
+  Zyklus 3 schon allgemein genug war.
+- Der Newline-Trenner ließ sich durch Ersetzen auf "," zurückführen,
+  ohne die Summenlogik anzufassen.
+- Erst nach dem Auslagern von _parse_numbers() ließen sich die
+  Erweiterungen (negativ, > 1000) sauber auf der Zahlenliste einbauen.
+
+Unterschiede zu FizzBuzz:
+- FizzBuzz ist eine reine Zahl → String-Abbildung, die Zyklen fügen nur
+  Fälle hinzu. Beim String Calculator wächst vor allem das Parsing, das
+  Refactoring war dadurch wichtiger.
+- Hier gibt es einen Fehlerfall (ValueError). Der Test prüft mit
+  pytest.raises auch den Inhalt der Fehlermeldung.
 """

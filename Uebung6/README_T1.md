@@ -1,4 +1,4 @@
-<!-- NSBG, VRGA -->
+<!-- NSBG, VRGA, BNWK, CSKK -->
 
 # Übung 6: Code-Qualitätsanalyse mit SonarQube
 
@@ -175,11 +175,15 @@ Die verschlüsstelte Verbindung wird zwar aufgebaut, aber dieser kann nicht vert
    - **Der Build schlägt fehl** - dies ist gewollt!
    - Klicken Sie auf den fehlgeschlagenen Build
    - Schauen Sie sich die Logs an - wo ist der Fehler?
+  
+   **Antwort**: `Error: Action failed: The process '/opt/hostedtoolcache/sonar-scanner-cli/7.2.0.5079/linux-x64/bin/sonar-scanner' failed with exit code 3`
 
 4. **Ergebnis in SonarQube**
    - Gehen Sie zu SonarQube
    - Das neue Issue sollte nun sichtbar sein
    - Analysieren Sie, welches neue Problem hinzugekommen ist
+  
+   **Antwort**: `Remove this commented out code.` ist neu hinzugekommen, wo gesagt wird, dass die Zeile removed werden soll.
 
 ### Schritt 7: Problem beheben (5 Minuten)
 

@@ -84,6 +84,8 @@ In dieser Übung lernen Sie:
      workflow_dispatch:  # <-- Diese Zeile hinzufügen
    ```
 
+   **Anmerkung:** Die `sonarqube-quality-gate-action` scheitert auf diesem Server mit HTTP 403 (`curl: (22)`), auch mit einem User Token mit Analyse-Recht. Vermutlich lehnt der Server die Basic-Auth der Action ab. Das Quality Gate prüft deshalb der Scanner selbst über `-Dsonar.qualitygate.wait=true` (Timeout 300 s) im Scan-Schritt. Die Wirkung ist dieselbe: Der Build bricht ab, wenn das Quality Gate rot ist (im Log: `QUALITY GATE STATUS: PASSED/FAILED`).
+
 4. **Änderungen committen und pushen**
 
 ### Schritt 4: Build manuell starten (5 Minuten)
@@ -140,7 +142,7 @@ In dieser Übung lernen Sie:
 1. Wie viele Issues wurden insgesamt gefunden? Notieren Sie die Anzahl nach Typ (Bugs, Vulnerabilities, Code Smells).
 
 **Antwort:** 
-Es wurde 22 Issues gefunden.
+Es wurden 22 Issues gefunden: 9 Reliability-Issues (Bugs), 5 Security-Issues (Vulnerabilities) und 8 Maintainability-Issues (Code Smells).
 
 2. Welches Issue hat die höchste Severity (Blocker)? Was ist das Problem?
 
@@ -153,12 +155,12 @@ Es wurde 22 Issues gefunden.
 3. Suchen Sie ein Issue mit Severity "Critical". Lesen Sie "Why is this an issue?" - erklären Sie kurz, warum dies ein Problem ist.
 
 **Antwort:**
-Es gibt ein Issue mit der Severity High: Enable server certificate validation on this SSL/TLS connection.
+Es gibt ein Issue mit der Severity High: Enable server certificate validation on this SSL/TLS connection. (Die SonarQube-Version zeigt Severities im neuen Modus als Blocker/High/Medium/Low/Info; High entspricht dem früheren Critical.)
 
 Bei einem GET Request ist `verify=False`.
 
 Das ist ein Problem, weil dadurch das TLS Zertifikat nicht verifiziert wird.
-Die verschlüsstelte Verbindung wird zwar aufgebaut, aber dieser kann nicht vertraut werden.
+Die verschlüsselte Verbindung wird zwar aufgebaut, aber ihr kann nicht vertraut werden.
 
 ### Schritt 6: Code-Problem provozieren (10 Minuten)
 
